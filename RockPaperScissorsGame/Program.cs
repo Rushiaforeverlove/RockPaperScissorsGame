@@ -24,14 +24,25 @@
                     Console.WriteLine($"輸入錯誤，請輸入1,2,3");
                     return;
                 }
-                Console.WriteLine($"玩家輸入的是:{playerChoice}");
+                Console.WriteLine($"玩家輸入的是:{GetChoiceName(playerChoice)}");
             }
             else
             {
                 Console.WriteLine("輸入不正確請重新輸入!");
             }
+            Random random = new Random();
 
+            int computerChoice = random.Next(1, 4);//1-3
+            Console.WriteLine($"電腦選擇的是:{GetChoiceName(computerChoice)}");
 
+            static string GetChoiceName(int choice)
+            {
+                if (choice == 1) return "剪刀";
+                if (choice == 2) return "石頭";
+                if (choice == 3) return "布";
+
+                return "未知";
+            }
         }
     }
 }
